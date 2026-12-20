@@ -4,70 +4,117 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mix Your Aura — Build Your Perfect Sleep Sound</title>
-<meta name="description" content="Blend six live-generated sounds — rain, ocean, wind, fire, brown noise and a stream — into your perfect sleep or focus mix. Save it as a recipe, share it with a link, set a fade-out timer. Free, no signup.">
+<meta name="description" content="Blend ten live-generated sounds — rain, ocean, wind, fire, brown noise, a stream, thunder, crickets, birds and pink noise — into your perfect sleep or focus mix. Drift mode, daily blend, saved recipes, share links and a fade-out timer. Free, no signup.">
 <style>
 *{box-sizing:border-box}
-:root{--bg:#0b1020;--card:#151b31;--card2:#1b2340;--text:#eef1ff;--muted:#a7b0d0;--accent:#7dd3a8;--accent2:#7ab8ff;--border:#2a3358}
-html[data-theme="dark"]{color-scheme:dark}
+:root{--bg:#0b1020;--card:#151b31;--card2:#1b2340;--text:#eef1ff;--muted:#a7b0d0;--accent:#7dd3a8;--accent2:#7ab8ff;--border:#2a3358;--gold:#ffd166}
 body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(1200px 600px at 50% -10%,#1d2a52,var(--bg));color:var(--text);min-height:100vh}
 .wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
 header{text-align:center;padding:18px 0 6px}
 h1{font-size:2rem;margin:0 0 6px;letter-spacing:-.02em}
-.sub{color:var(--muted);line-height:1.5;margin:0 auto;max-width:560px}
+.sub{color:var(--muted);line-height:1.5;margin:0 auto;max-width:580px}
+.newpill{display:inline-block;background:var(--gold);color:#231a00;font-weight:700;border-radius:999px;padding:5px 12px;font-size:.82rem;margin-top:10px}
 .orb-wrap{display:flex;justify-content:center;padding:18px 0 4px}
 #orb{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#9be7c2,#3f8f6f 45%,#173b4d 80%);box-shadow:0 0 60px rgba(125,211,168,.35);transition:background 1s}
 #orb.playing{animation:pulse 4s ease-in-out infinite}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
 #hearing{text-align:center;color:var(--muted);min-height:1.5em;font-style:italic;margin:8px 0 0}
+#viz{display:block;width:100%;height:72px;margin-top:12px;background:#0a0e1d;border:1px solid var(--border);border-radius:12px}
 .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;margin-top:16px}
 .playrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
-button{cursor:pointer;border:1px solid var(--border);background:var(--card2);color:var(--text);border-radius:999px;padding:11px 18px;font-size:1rem}
+button{cursor:pointer;border:1px solid var(--border);background:var(--card2);color:var(--text);border-radius:999px;padding:11px 18px;font-size:1rem;min-height:48px}
 button:hover{border-color:var(--accent)}
-#playBtn{background:var(--accent);color:#08251a;font-weight:700;border:none;min-width:150px}
+#playBtn{background:var(--accent);color:#08251a;font-weight:700;border:none;min-width:160px;min-height:52px}
+#driftBtn.active,#dailyBtn.active{background:var(--gold);color:#231a00;font-weight:700;border-color:transparent}
 .preset-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
-.preset{font-size:.9rem;padding:8px 13px}
-.channel{display:grid;grid-template-columns:110px 1fr 42px;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--border)}
+.preset{font-size:.9rem;padding:8px 13px;min-height:44px}
+.channel{display:grid;grid-template-columns:118px 1fr 42px;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--border)}
 .channel:last-child{border-bottom:none}
 .channel label{font-weight:650}
 .channel small{display:block;color:var(--muted);font-weight:400;font-size:.78rem;margin-top:2px}
 .channel output{text-align:right;font-variant-numeric:tabular-nums;color:var(--accent)}
-input[type=range]{width:100%;accent-color:var(--accent);height:28px}
-.timer-row,.share-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}
+input[type=range]{width:100%;accent-color:var(--accent);height:44px}
+input[type=text]{background:#0a0e1d;border:1px solid var(--border);color:var(--text);border-radius:10px;padding:11px 12px;min-height:48px;font-size:1rem;flex:1;min-width:160px}
+.timer-row,.share-row,.save-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}
 .timer-btn.active,.chip.active{background:var(--accent);color:#08251a;font-weight:700;border-color:transparent}
 #timerStatus{text-align:center;color:var(--accent);min-height:1.4em;margin-top:10px;font-variant-numeric:tabular-nums}
 #recipe{font-family:ui-monospace,Menlo,monospace;background:#0a0e1d;border:1px dashed var(--border);border-radius:10px;padding:12px;text-align:center;word-break:break-all;font-size:.95rem}
 .small{color:var(--muted);font-size:.9rem;line-height:1.55}
 a{color:var(--accent2)}
-.tipjar{text-align:center}
+.banana-card{text-align:center;border:1px solid #6b5a1e;background:linear-gradient(180deg,#241f08,#191505)}
+.banana-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.banana{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:11px 16px;border-radius:999px;background:var(--gold);color:#231a00;font-weight:700;text-decoration:none}
+.banana:active{transform:scale(.96)}
 .door{text-align:center}
+.badge-grid{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.badge{border:1px solid var(--border);border-radius:999px;padding:9px 13px;min-height:44px;display:inline-flex;align-items:center;font-size:.88rem;color:var(--muted)}
+.badge.earned{background:#123526;color:var(--text);border-color:var(--accent)}
+.save-item{display:flex;gap:8px;align-items:center;justify-content:space-between;border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-top:8px;min-height:52px}
+.save-item button{min-height:44px;padding:8px 13px;font-size:.9rem}
+#endCard{display:none}
 footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:22px;line-height:1.6}
-@media(max-width:520px){h1{font-size:1.65rem}.channel{grid-template-columns:92px 1fr 36px;gap:8px}#orb{width:120px;height:120px}}
+@media(max-width:520px){h1{font-size:1.65rem}.channel{grid-template-columns:100px 1fr 36px;gap:8px}#orb{width:120px;height:120px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
 <h1>🌙 Mix Your Aura</h1>
-<p class="sub">Six sounds, generated live in your browser — no recordings, no loops to spot. Blend them until it sounds like the place you sleep best, then keep the recipe.</p>
+<p class="sub">Ten sounds, generated live in your browser — no recordings, no loops to spot. Blend them until it sounds like the place you sleep best, let Drift mode breathe with the mix, then keep the recipe.</p>
+<span class="newpill">10X: 10 sounds · Drift Mode · Daily Blend · Saved Recipes</span>
 </header>
 
 <div class="orb-wrap"><div id="orb" aria-hidden="true"></div></div>
 <p id="hearing">Silence, for now. Push a slider up and press play.</p>
+<canvas id="viz" width="720" height="72" aria-hidden="true"></canvas>
+
+<section class="card banana-card" aria-label="Tip jar">
+<p style="margin:0"><strong>🍌 Feed KONG a banana</strong></p>
+<p class="small" style="margin:6px 0 0">Built by Queston + KONG and kept free on purpose — feed KONG a banana if it made your day.</p>
+<div class="banana-row">
+<a class="banana" href="https://paypal.me/queston/3" target="_blank" rel="noopener">🍌 Banana $3</a>
+<a class="banana" href="https://paypal.me/queston/5" target="_blank" rel="noopener">🍌🍌 Banana Bunch $5</a>
+<a class="banana" href="https://paypal.me/queston/10" target="_blank" rel="noopener">🍌🍌🍌 Banana Feast $10</a>
+</div>
+</section>
 
 <section class="card" aria-label="Mixer">
 <div class="playrow">
 <button id="playBtn">▶ Play my mix</button>
+<button id="driftBtn" aria-pressed="false">🌀 Drift: Off</button>
+<button id="dailyBtn">✨ Today's Blend</button>
 <label class="small">Master <input id="master" type="range" min="0" max="100" value="80" style="width:110px;vertical-align:middle"></label>
 </div>
+<p class="small" style="text-align:center">Drift mode slowly breathes the sliders up and down — the mix never sits still, like real weather. Today's Blend is the same seeded mix for everyone, all day.</p>
 <div class="preset-row" role="group" aria-label="Presets">
 <button class="preset" data-preset="sleep">Deep Sleep</button>
 <button class="preset" data-preset="cabin">Rainy Cabin</button>
 <button class="preset" data-preset="ocean">Ocean Night</button>
 <button class="preset" data-preset="focus">Forest Focus</button>
 <button class="preset" data-preset="fire">Fireplace Study</button>
+<button class="preset" data-preset="thunder">Thunder Cabin</button>
+<button class="preset" data-preset="crickets">Cricket Night</button>
+<button class="preset" data-preset="dawn">Dawn Chorus</button>
+<button class="preset" data-preset="pinkfocus">Pink Focus</button>
+<button class="preset" data-preset="full">Full Aura</button>
 <button class="preset" data-preset="clear">Clear all</button>
 </div>
 <div id="channels"></div>
+<p id="driftStatus" class="small" style="text-align:center;min-height:1.4em"></p>
+</section>
+
+<section class="card" aria-label="Saved recipes">
+<h2 style="margin:0 0 10px;font-size:1.05rem;text-align:center">Your saved recipes</h2>
+<div class="save-row">
+<input id="saveName" type="text" maxlength="28" placeholder="Name this blend — e.g. Stormy Porch" aria-label="Blend name">
+<button id="saveBlendBtn">Save blend</button>
+</div>
+<div id="saveList"><p class="small" style="text-align:center">No saved blends yet. Your shelf holds up to six, right in this browser.</p></div>
+</section>
+
+<section class="card" aria-label="Badges">
+<h2 style="margin:0 0 10px;font-size:1.05rem;text-align:center">Mixer badges — earned only from your own mixing</h2>
+<div class="badge-grid" id="badges"></div>
 </section>
 
 <section class="card" aria-label="Sleep timer">
@@ -83,6 +130,17 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:22px;lin
 <p class="small" style="text-align:center;margin:0">In the last 30 seconds the mix fades gently to silence — no sudden cut to wake you back up.</p>
 </section>
 
+<section class="card" id="endCard" aria-label="Session complete">
+<h2 style="margin:0 0 8px;font-size:1.1rem;text-align:center">Session complete 🌙</h2>
+<p class="small" style="text-align:center" id="endText">Your timer ran out and the mix faded to silence. Sleep well.</p>
+<div class="banana-row">
+<a class="banana" href="https://paypal.me/queston/3" target="_blank" rel="noopener">🍌 Banana $3</a>
+<a class="banana" href="https://paypal.me/queston/5" target="_blank" rel="noopener">🍌🍌 Banana Bunch $5</a>
+<a class="banana" href="https://paypal.me/queston/10" target="_blank" rel="noopener">🍌🍌🍌 Banana Feast $10</a>
+</div>
+<p class="small" style="text-align:center;margin:8px 0 0">Built by Queston + KONG and kept free on purpose — feed KONG a banana if it made your day.</p>
+</section>
+
 <section class="card" aria-label="Your recipe">
 <h2 style="margin:0 0 10px;font-size:1.05rem;text-align:center">Your recipe</h2>
 <p id="recipe">—</p>
@@ -90,7 +148,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:22px;lin
 <button id="copyLinkBtn">Copy share link</button>
 <button id="copyRecipeBtn">Copy recipe</button>
 </div>
-<p class="small" style="text-align:center">The link carries the mix in it. Send it to someone and this page opens already playing their version of your sound — no account, no file.</p>
+<p class="small" style="text-align:center">The link carries the mix in it. Send it to someone and this page opens with your blend on the sliders — no account, no file.</p>
 </section>
 
 <section class="card door">
@@ -98,18 +156,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:22px;lin
 <p class="small" style="margin:0">This mixer is synthesized on the spot. <a href="https://auraflowfocus.com" target="_blank" rel="noopener">AuraFlow</a> holds 350+ full worlds — real rain on real cabins, oceans, forests and fireplaces you can step into and look around, built for sleep, focus and study.</p>
 </section>
 
-<section class="card tipjar">
-<p style="margin:0 0 4px"><strong>🍌 Feed KONG a banana</strong></p>
-<p class="small" style="margin:0 0 10px">Mix Your Aura is free, no signup, no ads — built by Queston + KONG and kept free on purpose. Feed KONG a banana if it made your day:</p>
-<p style="margin:0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
-<a href="https://paypal.me/queston/3" target="_blank" rel="noopener" style="display:inline-block;padding:8px 14px;border-radius:999px;background:#f5c542;color:#221a05;font-weight:700;text-decoration:none">🍌 Banana · $3</a>
-<a href="https://paypal.me/queston/5" target="_blank" rel="noopener" style="display:inline-block;padding:8px 14px;border-radius:999px;background:#f5c542;color:#221a05;font-weight:700;text-decoration:none">🍌🍌 Banana Bunch · $5</a>
-<a href="https://paypal.me/queston/10" target="_blank" rel="noopener" style="display:inline-block;padding:8px 14px;border-radius:999px;background:#f5c542;color:#221a05;font-weight:700;text-decoration:none">🍌 Banana Feast · $10</a>
-</p>
-<p class="small" style="margin:10px 0 0">Never expected — always appreciated.</p>
-</section>
-
-<footer>Built by Queston · Sounds are generated live with the Web Audio API — nothing is streamed or tracked.<br>Headphones help. So does dimming the lights.</footer>
+<footer>Built by Queston + KONG · Sounds are generated live with the Web Audio API — nothing is streamed or tracked.<br>Headphones help. So does dimming the lights.</footer>
 </div>
 
 <script>
@@ -120,18 +167,40 @@ const CHANNELS=[
  {id:'fire', name:'Fireplace', desc:'Low fire with real crackle', color:'#ffb26b'},
  {id:'brown', name:'Brown Noise', desc:'Deep hum that masks the house', color:'#b08968'},
  {id:'stream', name:'Stream', desc:'A small brook, close by', color:'#7dd3a8'},
+ {id:'thunder', name:'Thunder', desc:'Far-off rolling thunder', color:'#a78bfa'},
+ {id:'crickets', name:'Night Crickets', desc:'Warm night insects, pulsing', color:'#bef264'},
+ {id:'birds', name:'Forest Birds', desc:'Occasional dawn chirps', color:'#fda4af'},
+ {id:'pink', name:'Pink Noise', desc:'Softer than white, easy on ears', color:'#f9a8d4'},
 ];
+const Z={rain:0,ocean:0,wind:0,fire:0,brown:0,stream:0,thunder:0,crickets:0,birds:0,pink:0};
 const PRESETS={
- sleep:{rain:35,ocean:15,wind:0,fire:0,brown:75,stream:0},
- cabin:{rain:85,ocean:0,wind:35,fire:45,brown:10,stream:0},
- ocean:{rain:0,ocean:90,wind:10,fire:0,brown:25,stream:0},
- focus:{rain:20,ocean:0,wind:30,fire:0,brown:0,stream:55},
- fire:{rain:0,ocean:0,wind:15,fire:80,brown:30,stream:0},
- clear:{rain:0,ocean:0,wind:0,fire:0,brown:0,stream:0},
+ sleep:{...Z,rain:35,ocean:15,brown:75},
+ cabin:{...Z,rain:85,wind:35,fire:45,brown:10},
+ ocean:{...Z,ocean:90,wind:10,brown:25},
+ focus:{...Z,rain:20,wind:30,stream:55},
+ fire:{...Z,wind:15,fire:80,brown:30},
+ thunder:{...Z,rain:70,thunder:55,fire:30,wind:20},
+ crickets:{...Z,crickets:75,stream:25,wind:10,brown:20},
+ dawn:{...Z,birds:70,stream:45,wind:15,rain:10},
+ pinkfocus:{...Z,pink:80,stream:20,birds:15},
+ full:{rain:45,ocean:35,wind:30,fire:30,brown:30,stream:35,thunder:20,crickets:30,birds:25,pink:30},
+ clear:{...Z},
 };
+const BADGES=[
+ {id:'first-play',label:'🎧 First Play',test:s=>s.plays>=1},
+ {id:'all-ten',label:'🌈 Full Spectrum — all 10 sounds up',test:s=>CHANNELS.every(c=>s.state[c.id]>0)},
+ {id:'drift-rider',label:'🌀 Drift Rider — 3 drift breaths',test:s=>s.drifts>=3},
+ {id:'archivist',label:'📚 Archivist — 3 saved blends',test:s=>s.saves>=3},
+ {id:'daily',label:'✨ Daily Blender',test:s=>!!s.dailyUsed},
+ {id:'deep-timer',label:'🌙 Deep Timer — 30+ min set',test:s=>s.maxTimer>=30},
+];
 const state={}; CHANNELS.forEach(c=>state[c.id]=0);
-let ctx=null, masterGain=null, nodes={}, playing=false, crackleTimer=null;
+let ctx=null, masterGain=null, analyser=null, nodes={}, playing=false, crackleTimer=null, chirpTimer=null, thunderTimer=null;
 let timerEnd=null, timerInt=null, fadeStarted=false;
+let driftOn=false, driftInt=null, driftCount=0;
+let stats={plays:0,drifts:0,saves:0,dailyUsed:false,maxTimer:0,badges:[]};
+try{ const s=JSON.parse(localStorage.getItem('mixYourAuraStatsV2')||'null'); if(s) stats={...stats,...s}; }catch(e){}
+let saves=[]; try{ saves=JSON.parse(localStorage.getItem('mixYourAuraSavesV2')||'[]'); }catch(e){ saves=[]; }
 
 const channelsEl=document.getElementById('channels');
 CHANNELS.forEach(c=>{
@@ -140,65 +209,91 @@ CHANNELS.forEach(c=>{
   channelsEl.appendChild(row);
   row.querySelector('input').addEventListener('input',e=>{setChannel(c.id,+e.target.value);});
 });
-
+function persist(){ try{ localStorage.setItem('mixYourAuraStatsV2',JSON.stringify(stats)); localStorage.setItem('mixYourAuraSavesV2',JSON.stringify(saves)); }catch(e){} }
+function renderBadges(){
+  const el=document.getElementById('badges'); el.innerHTML='';
+  BADGES.forEach(b=>{ const earned=b.test({state,plays:stats.plays,drifts:stats.drifts,saves:Math.max(stats.saves,saves.length),dailyUsed:stats.dailyUsed,maxTimer:stats.maxTimer});
+    if(earned && !stats.badges.includes(b.id)) stats.badges.push(b.id);
+    const has=stats.badges.includes(b.id);
+    const s=document.createElement('span'); s.className='badge'+(has?' earned':''); s.textContent=(has?'✓ ':'')+b.label; el.appendChild(s); });
+  persist();
+}
 function makeBuffer(type){
   const len=ctx.sampleRate*3, buf=ctx.createBuffer(1,len,ctx.sampleRate), d=buf.getChannelData(0);
-  let last=0;
+  let last=0, b0=0,b1=0,b2=0;
   for(let i=0;i<len;i++){ const w=Math.random()*2-1;
-    if(type==='brown'){ last=(last+0.02*w)/1.02; d[i]=last*3.2; } else d[i]=w; }
+    if(type==='brown'){ last=(last+0.02*w)/1.02; d[i]=last*3.2; }
+    else if(type==='pink'){ b0=0.997*b0+w*0.029; b1=0.985*b1+w*0.032; b2=0.95*b2+w*0.048; d[i]=(b0+b1+b2+w*0.05)*2.4; }
+    else d[i]=w; }
   return buf;
 }
 function noiseSrc(type){ const s=ctx.createBufferSource(); s.buffer=makeBuffer(type); s.loop=true; return s; }
 function lfo(freq,amt,target){ const o=ctx.createOscillator(), g=ctx.createGain(); o.frequency.value=freq; g.gain.value=amt; o.connect(g); g.connect(target); o.start(); return o; }
-
+function chain(src,filter,g){ if(filter){src.connect(filter); filter.connect(g);} else src.connect(g); g.connect(masterGain); src.start(); return {gain:g}; }
 function buildNodes(){
   masterGain=ctx.createGain(); masterGain.gain.value=+document.getElementById('master').value/100*0.9;
-  masterGain.connect(ctx.destination);
-  // Rain: white -> highpass 500 -> lowpass 1600
+  analyser=ctx.createAnalyser(); analyser.fftSize=64; masterGain.connect(analyser); analyser.connect(ctx.destination);
   { const src=noiseSrc('white'), hp=ctx.createBiquadFilter(), lp=ctx.createBiquadFilter(), g=ctx.createGain();
     hp.type='highpass'; hp.frequency.value=500; lp.type='lowpass'; lp.frequency.value=1600; g.gain.value=0;
     src.connect(hp); hp.connect(lp); lp.connect(g); g.connect(masterGain); src.start(); nodes.rain={gain:g}; }
-  // Ocean: brown -> lowpass 420, LFO swells gain + filter
   { const src=noiseSrc('brown'), lp=ctx.createBiquadFilter(), g=ctx.createGain();
     lp.type='lowpass'; lp.frequency.value=420; g.gain.value=0;
     src.connect(lp); lp.connect(g); g.connect(masterGain); src.start();
-    nodes.ocean={gain:g, base:0}; lfo(0.09,0.35,g.gain); lfo(0.07,140,lp.frequency); }
-  // Wind: white -> bandpass sweeping
+    nodes.ocean={gain:g}; lfo(0.09,0.35,g.gain); lfo(0.07,140,lp.frequency); }
   { const src=noiseSrc('white'), bp=ctx.createBiquadFilter(), g=ctx.createGain();
     bp.type='bandpass'; bp.frequency.value=480; bp.Q.value=0.7; g.gain.value=0;
     src.connect(bp); bp.connect(g); g.connect(masterGain); src.start();
     nodes.wind={gain:g}; lfo(0.06,260,bp.frequency); lfo(0.13,0.12,g.gain); }
-  // Fire: brown low bed (crackle added separately)
   { const src=noiseSrc('brown'), lp=ctx.createBiquadFilter(), g=ctx.createGain();
     lp.type='lowpass'; lp.frequency.value=300; g.gain.value=0;
     src.connect(lp); lp.connect(g); g.connect(masterGain); src.start(); nodes.fire={gain:g}; }
-  // Brown noise: brown -> lowpass 260
   { const src=noiseSrc('brown'), lp=ctx.createBiquadFilter(), g=ctx.createGain();
     lp.type='lowpass'; lp.frequency.value=260; g.gain.value=0;
     src.connect(lp); lp.connect(g); g.connect(masterGain); src.start(); nodes.brown={gain:g}; }
-  // Stream: white -> bandpass 950 with fast flutter
   { const src=noiseSrc('white'), bp=ctx.createBiquadFilter(), g=ctx.createGain();
     bp.type='bandpass'; bp.frequency.value=950; bp.Q.value=0.6; g.gain.value=0;
     src.connect(bp); bp.connect(g); g.connect(masterGain); src.start();
     nodes.stream={gain:g}; lfo(2.7,0.10,g.gain); lfo(0.21,180,bp.frequency); }
+  { const src=noiseSrc('brown'), lp=ctx.createBiquadFilter(), g=ctx.createGain();
+    lp.type='lowpass'; lp.frequency.value=110; g.gain.value=0;
+    src.connect(lp); lp.connect(g); g.connect(masterGain); src.start(); nodes.thunder={gain:g}; lfo(0.05,0.10,g.gain); }
+  { const src=noiseSrc('white'), bp=ctx.createBiquadFilter(), g=ctx.createGain();
+    bp.type='bandpass'; bp.frequency.value=4300; bp.Q.value=9; g.gain.value=0;
+    src.connect(bp); bp.connect(g); g.connect(masterGain); src.start();
+    nodes.crickets={gain:g}; lfo(11,0.35,g.gain); }
+  { const g=ctx.createGain(); g.gain.value=0; g.connect(masterGain); nodes.birds={gain:g}; }
+  { const src=noiseSrc('pink'), lp=ctx.createBiquadFilter(), g=ctx.createGain();
+    lp.type='lowpass'; lp.frequency.value=1400; g.gain.value=0;
+    src.connect(lp); lp.connect(g); g.connect(masterGain); src.start(); nodes.pink={gain:g}; }
 }
-function crackle(){
+function burst(kind){
   if(!ctx||!playing) return;
-  const v=state.fire/100; if(v<=0.02) return;
-  const dur=0.02+Math.random()*0.05, len=Math.floor(ctx.sampleRate*dur), buf=ctx.createBuffer(1,len,ctx.sampleRate), d=buf.getChannelData(0);
-  for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*(1-i/len);
-  const s=ctx.createBufferSource(); s.buffer=buf; const g=ctx.createGain(); g.gain.value=v*(0.12+Math.random()*0.3);
-  const f=ctx.createBiquadFilter(); f.type='highpass'; f.frequency.value=900;
-  s.connect(f); f.connect(g); g.connect(masterGain); s.start();
+  if(kind==='crackle'){ const v=state.fire/100; if(v<=0.02) return;
+    const dur=0.02+Math.random()*0.05, len=Math.floor(ctx.sampleRate*dur), buf=ctx.createBuffer(1,len,ctx.sampleRate), d=buf.getChannelData(0);
+    for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*(1-i/len);
+    const s=ctx.createBufferSource(); s.buffer=buf; const g=ctx.createGain(); g.gain.value=v*(0.12+Math.random()*0.3);
+    const f=ctx.createBiquadFilter(); f.type='highpass'; f.frequency.value=900;
+    s.connect(f); f.connect(g); g.connect(masterGain); s.start(); }
+  if(kind==='thunder'){ const v=state.thunder/100; if(v<=0.05||Math.random()>0.4) return;
+    const dur=0.7+Math.random()*0.9, len=Math.floor(ctx.sampleRate*dur), buf=ctx.createBuffer(1,len,ctx.sampleRate), d=buf.getChannelData(0);
+    let last=0; for(let i=0;i<len;i++){ const w=Math.random()*2-1; last=(last+0.03*w)/1.03; d[i]=last*4*Math.sin(Math.PI*i/len); }
+    const s=ctx.createBufferSource(); s.buffer=buf; const g=ctx.createGain(); g.gain.value=v*0.9;
+    const f=ctx.createBiquadFilter(); f.type='lowpass'; f.frequency.value=160;
+    s.connect(f); f.connect(g); g.connect(masterGain); s.start(); }
+  if(kind==='bird'){ const v=state.birds/100; if(v<=0.02||Math.random()>0.55) return;
+    const o=ctx.createOscillator(), g=ctx.createGain(), t=ctx.currentTime;
+    o.type='sine'; const f0=2200+Math.random()*1400;
+    o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f0*1.4,t+0.09); o.frequency.exponentialRampToValueAtTime(f0*0.9,t+0.2);
+    g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(v*0.12,t+0.03); g.gain.exponentialRampToValueAtTime(0.0001,t+0.24);
+    o.connect(g); g.connect(masterGain); o.start(t); o.stop(t+0.26); }
 }
 function applyGains(){
   if(!ctx) return; const t=ctx.currentTime;
   CHANNELS.forEach(c=>{ const n=nodes[c.id]; if(!n) return; let v=state[c.id]/100;
-    let target = c.id==='ocean' ? v*0.55 : c.id==='fire' ? v*0.35 : v*0.5;
+    let target = c.id==='ocean' ? v*0.55 : c.id==='fire' ? v*0.35 : c.id==='birds' ? 0.0001 : c.id==='crickets' ? v*0.22 : v*0.5;
     n.gain.gain.setTargetAtTime(Math.max(target,0.0001), t, 0.4); });
 }
-function setChannel(id,v){ state[id]=v; document.getElementById('s-'+id).value=v; document.getElementById('o-'+id).textContent=v; applyGains(); describe(); updateRecipe(); }
-
+function setChannel(id,v){ state[id]=Math.min(100,Math.max(0,Math.round(v))); document.getElementById('s-'+id).value=state[id]; document.getElementById('o-'+id).textContent=state[id]; applyGains(); describe(); updateRecipe(); renderBadges(); }
 function describe(){
   const active=CHANNELS.filter(c=>state[c.id]>0).sort((a,b)=>state[b.id]-state[a.id]);
   const el=document.getElementById('hearing'), orb=document.getElementById('orb');
@@ -211,60 +306,103 @@ function describe(){
 function recipeString(){ return CHANNELS.map(c=>c.name.split(' ')[0][0]+state[c.id]).join(' · '); }
 function updateRecipe(){
   document.getElementById('recipe').textContent=recipeString();
-  const hash=CHANNELS.map(c=>state[c.id]).join('-');
-  history.replaceState(null,'','#r='+hash);
+  history.replaceState(null,'','#r='+CHANNELS.map(c=>state[c.id]).join('-'));
 }
 function loadFromHash(){
   const m=location.hash.match(/#r=([\d-]+)/); if(!m) return false;
-  const vals=m[1].split('-').map(Number); if(vals.length!==6||vals.some(isNaN)) return false;
-  CHANNELS.forEach((c,i)=>{ state[c.id]=Math.min(100,Math.max(0,vals[i])); document.getElementById('s-'+c.id).value=state[c.id]; document.getElementById('o-'+c.id).textContent=state[c.id]; });
+  const vals=m[1].split('-').map(Number); if((vals.length!==6&&vals.length!==10)||vals.some(isNaN)) return false;
+  CHANNELS.forEach((c,i)=>{ const v=vals[i]||0; state[c.id]=Math.min(100,Math.max(0,v)); document.getElementById('s-'+c.id).value=state[c.id]; document.getElementById('o-'+c.id).textContent=state[c.id]; });
   return true;
 }
-
+function applyPreset(name){ const p=PRESETS[name]; if(!p) return; CHANNELS.forEach(c=>setChannel(c.id,p[c.id]||0)); }
+function dailyBlend(){
+  const day=new Date().toISOString().slice(0,10); let seed=0; for(const ch of day) seed=(seed*31+ch.charCodeAt(0))>>>0;
+  const rnd=()=>{ seed=(seed*1664525+1013904223)>>>0; return seed/4294967296; };
+  CHANNELS.forEach(c=>{ const v=rnd()<0.35?0:Math.round(rnd()*80); setChannel(c.id,v); });
+  stats.dailyUsed=true; renderBadges();
+  document.getElementById('driftStatus').textContent='✨ Today\u2019s Blend ('+day+') is on the sliders — same for everyone today.';
+}
+function driftTick(){
+  CHANNELS.forEach(c=>{ if(state[c.id]>0||Math.random()<0.12){ const d=Math.round((Math.random()*24)-12); setChannel(c.id,state[c.id]+d); } });
+  driftCount++; stats.drifts=driftCount;
+  document.getElementById('driftStatus').textContent='🌀 Drift breath #'+driftCount+' — the mix just shifted like weather.';
+  renderBadges();
+}
+function toggleDrift(force){
+  driftOn = typeof force==='boolean' ? force : !driftOn;
+  const b=document.getElementById('driftBtn'); b.textContent=driftOn?'🌀 Drift: On':'🌀 Drift: Off'; b.classList.toggle('active',driftOn); b.setAttribute('aria-pressed',String(driftOn));
+  clearInterval(driftInt);
+  if(driftOn){ driftInt=setInterval(driftTick,12000); document.getElementById('driftStatus').textContent='🌀 Drift is on — watch the sliders breathe every few seconds.'; }
+  else document.getElementById('driftStatus').textContent='';
+}
+function renderSaves(){
+  const el=document.getElementById('saveList'); el.innerHTML='';
+  if(!saves.length){ el.innerHTML='<p class="small" style="text-align:center">No saved blends yet. Your shelf holds up to six, right in this browser.</p>'; return; }
+  saves.forEach((sv,i)=>{ const row=document.createElement('div'); row.className='save-item';
+    row.innerHTML=`<span><strong>${sv.name.replace(/</g,'&lt;')}</strong><br><small style="color:var(--muted)">${sv.recipe}</small></span>`;
+    const lb=document.createElement('button'); lb.textContent='Load'; lb.addEventListener('click',()=>{ CHANNELS.forEach((c,j)=>setChannel(c.id,sv.vals[j]||0)); });
+    const db=document.createElement('button'); db.textContent='Delete'; db.addEventListener('click',()=>{ saves.splice(i,1); stats.saves=saves.length; persist(); renderSaves(); renderBadges(); });
+    const wrap=document.createElement('span'); wrap.style.display='flex'; wrap.style.gap='6px'; wrap.appendChild(lb); wrap.appendChild(db); row.appendChild(wrap); el.appendChild(row); });
+}
+function saveBlend(){
+  const name=(document.getElementById('saveName').value||'').trim()||('Blend '+(saves.length+1));
+  if(saves.length>=6){ document.getElementById('driftStatus').textContent='Shelf is full (6) — delete one to save another.'; return; }
+  saves.push({name, vals:CHANNELS.map(c=>state[c.id]), recipe:recipeString()});
+  stats.saves=saves.length; document.getElementById('saveName').value=''; persist(); renderSaves(); renderBadges();
+}
 const playBtn=document.getElementById('playBtn');
 async function togglePlay(){
   if(!ctx){ ctx=new (window.AudioContext||window.webkitAudioContext)(); buildNodes(); }
   if(ctx.state==='suspended') await ctx.resume();
   playing=!playing;
-  if(playing){ applyGains(); playBtn.textContent='⏸ Pause'; document.getElementById('orb').classList.add('playing');
-    crackleTimer=setInterval(crackle, 260);
+  if(playing){ stats.plays++; applyGains(); playBtn.textContent='⏸ Pause'; document.getElementById('orb').classList.add('playing');
+    crackleTimer=setInterval(()=>burst('crackle'),260); thunderTimer=setInterval(()=>burst('thunder'),2800); chirpTimer=setInterval(()=>burst('bird'),1900);
   } else { CHANNELS.forEach(c=>{ if(nodes[c.id]) nodes[c.id].gain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.2); });
-    playBtn.textContent='▶ Play my mix'; document.getElementById('orb').classList.remove('playing'); clearInterval(crackleTimer); }
-  describe();
+    playBtn.textContent='▶ Play my mix'; document.getElementById('orb').classList.remove('playing'); clearInterval(crackleTimer); clearInterval(thunderTimer); clearInterval(chirpTimer); }
+  renderBadges(); describe();
 }
 playBtn.addEventListener('click', togglePlay);
 document.getElementById('master').addEventListener('input',e=>{ if(masterGain) masterGain.gain.setTargetAtTime(+e.target.value/100*0.9, ctx.currentTime, 0.1); });
-document.querySelectorAll('.preset').forEach(b=>b.addEventListener('click',()=>{ const p=PRESETS[b.dataset.preset]; CHANNELS.forEach(c=>setChannel(c.id,p[c.id])); }));
-
-// Timer
+document.querySelectorAll('.preset').forEach(b=>b.addEventListener('click',()=>applyPreset(b.dataset.preset)));
+document.getElementById('driftBtn').addEventListener('click',()=>toggleDrift());
+document.getElementById('dailyBtn').addEventListener('click',dailyBlend);
+document.getElementById('saveBlendBtn').addEventListener('click',saveBlend);
 const timerStatus=document.getElementById('timerStatus');
 document.querySelectorAll('.timer-btn').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('.timer-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active');
   clearInterval(timerInt); fadeStarted=false; const min=+b.dataset.min;
+  stats.maxTimer=Math.max(stats.maxTimer,min); renderBadges();
   if(!min){ timerEnd=null; timerStatus.textContent=''; return; }
   timerEnd=Date.now()+min*60000;
   timerInt=setInterval(()=>{
     const left=timerEnd-Date.now();
-    if(left<=0){ clearInterval(timerInt); timerStatus.textContent='Timer done — sleep well. 🌙'; if(playing) togglePlay(); return; }
+    if(left<=0){ clearInterval(timerInt); timerStatus.textContent='Timer done — sleep well. 🌙'; document.getElementById('endCard').style.display='block'; if(playing) togglePlay(); return; }
     const s=Math.ceil(left/1000), mm=Math.floor(s/60), ss=String(s%60).padStart(2,'0');
     timerStatus.textContent=`Fading out in ${mm}:${ss}`;
     if(left<30000 && ctx && masterGain && !fadeStarted){ fadeStarted=true; masterGain.gain.cancelScheduledValues(ctx.currentTime); masterGain.gain.setValueAtTime(masterGain.gain.value, ctx.currentTime); masterGain.gain.linearRampToValueAtTime(0.0001, ctx.currentTime+29); }
   },500);
   timerStatus.textContent=`Timer set — ${min} minutes.`;
 }));
-
 document.getElementById('copyLinkBtn').addEventListener('click',async e=>{
-  updateRecipe(); try{ await navigator.clipboard.writeText(location.href); e.target.textContent='Link copied ✓'; }catch{ e.target.textContent=location.href; }
+  updateRecipe(); try{ await navigator.clipboard.writeText(location.href); e.target.textContent='Link copied ✓'; }catch(err){ e.target.textContent=location.href; }
   setTimeout(()=>e.target.textContent='Copy share link',1800);
 });
 document.getElementById('copyRecipeBtn').addEventListener('click',async e=>{
-  try{ await navigator.clipboard.writeText('My Mix Your Aura recipe: '+recipeString()+' — make yours: '+location.href); e.target.textContent='Recipe copied ✓'; }catch{ e.target.textContent='Copy failed — recipe is above'; }
+  try{ await navigator.clipboard.writeText('My Mix Your Aura recipe: '+recipeString()+' — make yours: '+location.href); e.target.textContent='Recipe copied ✓'; }catch(err){ e.target.textContent='Copy failed — recipe is above'; }
   setTimeout(()=>e.target.textContent='Copy recipe',1800);
 });
-
-// Init: shared link wins, otherwise a gentle starter mix (not playing until tapped)
-if(!loadFromHash()){ CHANNELS.forEach(c=>{ const v={rain:45,ocean:0,wind:0,fire:0,brown:35,stream:0}[c.id]; state[c.id]=v; document.getElementById('s-'+c.id).value=v; document.getElementById('o-'+c.id).textContent=v; }); }
-describe(); updateRecipe();
+// Visualizer: analyser bars when playing, slider-driven bars when idle
+(function viz(){ const cv=document.getElementById('viz'); if(!cv||!cv.getContext) return; const g=cv.getContext('2d'); if(!g) return;
+  const data=new Uint8Array(32);
+  (function frame(){ requestAnimationFrame(frame); g.clearRect(0,0,cv.width,cv.height);
+    if(analyser&&playing){ analyser.getByteFrequencyData(data); for(let i=0;i<24;i++){ const h=(data[i]/255)*64+3; g.fillStyle='#7dd3a8'; g.fillRect(14+i*29,68-h,18,h); } }
+    else { CHANNELS.forEach((c,i)=>{ const h=(state[c.id]/100)*56+3; g.fillStyle=c.color; g.fillRect(14+i*70,68-h,44,h); }); }
+  })();
+})();
+if(!loadFromHash()){ CHANNELS.forEach(c=>{ const v={rain:45,brown:35}[c.id]||0; state[c.id]=v; document.getElementById('s-'+c.id).value=v; document.getElementById('o-'+c.id).textContent=v; }); }
+driftCount=stats.drifts||0;
+describe(); updateRecipe(); renderSaves(); renderBadges();
+window.MYA={state,CHANNELS,PRESETS,setChannel,applyPreset,dailyBlend,driftTick,toggleDrift,saveBlend,renderBadges,BADGES,get saves(){return saves},get stats(){return stats}};
 </script>
 </body>
 </html>
